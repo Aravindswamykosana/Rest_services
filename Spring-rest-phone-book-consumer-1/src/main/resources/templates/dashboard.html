@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<!-- Add Bootstrap CDN link for styling -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<title>Phone Book Search</title>
+</head>
+
+<body>
+	<div class="container mt-5">
+		<!-- Form for searching the contact by ID -->
+		<form th:action="@{/getformdata}" th:object="${data}" method="get">
+			<div class="form-group mb-3">
+				<label for="id" class="form-label">Search by ID:</label>
+				<input type="text" id="id" name="id" class="form-control" placeholder="Enter Contact ID" required />
+			</div>
+			<div class="d-grid gap-2 d-md-flex justify-content-md-start mt-3">
+				<input type="submit" value="Search" class="btn btn-primary" />
+			</div>
+		</form>
+
+		<!-- Link to the save form -->
+		<div class="mt-3">
+			<a th:href="@{/saveform}" class="btn btn-secondary">Go to Save Form</a>
+		</div>
+
+		<!-- Display message if contact is not found -->
+		<p th:if="${message != null}" th:text="${message}" class="text-danger mt-3"></p>
+
+		<!-- Display the contact details if available -->
+		<table class="table table-striped mt-4">
+			<thead>
+				<tr>
+					<th>Id</th>
+					<th>Name</th>
+					<th>Email</th>
+					<th>PhoneNum</th>
+					<th>Edit</th>
+					<th>Delete</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:if="${data != null}">
+					<td th:text="${data.id}"></td>
+					<td th:text="${data.name}"></td>
+					<td th:text="${data.email}"></td>
+					<td th:text="${data.phoneNum}"></td>
+					<!-- Show Edit button only when data is not null -->
+					<td th:if="${data.id != null}">
+						<a th:href="@{/edit(id=${data.id})}" class="btn btn-secondary">Edit</a>
+					</td>
+
+					<!-- Show Delete button only when data is not null -->
+					<td th:if="${data.id != null}">
+						<a th:href="@{/delete(id=${data.id})}" class="btn btn-danger">Delete</a>
+					</td>
+
+					<!-- If data is null, render empty cells for layout consistency -->
+					<td th:if="${data == null}"></td>
+					<td th:if="${data == null}"></td>
+
+				</tr>
+				<tr th:if="${data == null}">
+					<td colspan="5" class="text-center text-danger">No contact found</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<!-- Add Bootstrap JS and Popper.js (optional) for responsive features like dropdowns and modals -->
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

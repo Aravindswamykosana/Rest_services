@@ -1,0 +1,47 @@
+<html xmlns:th="www.thymleaf.org">
+
+<head>
+    <!-- Add Bootstrap CSS from CDN -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <form th:action="@{/saveform}" th:object="${phone}" method="post">
+            <p th:text="${msg}" class="alert alert-info"></p>
+
+            <a th:href="@{/getform}" class="btn btn-secondary mb-3">Dashboard</a>
+			<input type="hidden" th:field="*{id}"/>
+            <!-- Name input -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" th:field="*{name}" class="form-control" />
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger small"></div>
+            </div>
+
+            <!-- Email input -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" class="form-control" />
+                <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small"></div>
+            </div>
+
+            <!-- Phone Number input -->
+            <div class="form-group">
+                <label for="phoneNum">Phone Number:</label>
+                <input type="number" id="phoneNum" th:field="*{phoneNum}" class="form-control" />
+                <div th:if="${#fields.hasErrors('phoneNum')}" th:errors="*{phoneNum}" class="text-danger small"></div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Optionally include Bootstrap JS and Popper.js for Bootstrap components that need JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
